@@ -1,0 +1,65 @@
+(()=>{
+'use strict';
+const games=window.IAMARAN_GAMES, ageGroups=window.IAMARAN_AGE_GROUPS, sudokuInfo=window.IAMARAN_SUDOKU;
+const menu=document.getElementById('menu'), original=document.getElementById('choose');
+const categories=['All games','Logic & Brain','Focus & Concentration','Mathematics','English & Language','Creativity & Technology'];
+const root=document.createElement('section');root.id='arcade-menu';
+root.innerHTML=`<div class="arcade-intro"><div><h2>Play, learn &amp; challenge yourself.</h2><p>26 games for kids, teens and adults · Ages 4+</p></div><div class="arcade-mascot" aria-hidden="true">🌈</div></div>
+<div class="age-guide"><div class="age-guide-head"><div><h3>Find your challenge</h3><p>Choose an age group to get game and difficulty suggestions.</p></div><label for="arcade-age">Age group<select id="arcade-age"></select></label></div><p class="age-tip" id="age-tip"></p><label class="recommend-toggle"><input id="recommended-only" type="checkbox"> Show recommended games only</label></div>
+<a class="arcade-daily" id="arcade-daily"><span>🎯 <strong>Daily game</strong></span><span id="arcade-daily-name"></span><span aria-hidden="true">›</span></a>
+<div class="arcade-toolbar"><label for="arcade-filter">Find a game</label><input id="arcade-filter" type="search" placeholder="Search 26 games" autocomplete="off"><button type="button" id="arcade-progress">⭐ Progress</button><button type="button" id="arcade-share">↗ Share</button></div>
+<p id="share-status" role="status" hidden></p><div class="arcade-tabs" role="group" aria-label="Game categories"></div><div id="arcade-list"></div><p id="arcade-empty" hidden>No matching games. Try another search or show all ages.</p>
+<div class="arcade-foot">No ads · No account required · No public leaderboard<br><a href="privacy.html">Privacy &amp; local data</a> · Ages are a guide, not an age restriction.</div>`;
+menu.append(root);
+const ageSelect=root.querySelector('#arcade-age'),ageTip=root.querySelector('#age-tip'),recommended=root.querySelector('#recommended-only');
+for(const band of ageGroups){const opt=document.createElement('option');opt.value=band.id;opt.textContent=band.label;ageSelect.append(opt)}
+try{const pref=sessionStorage.getItem('iamaran:recommended-age');if(ageGroups.some(g=>g.id===pref))ageSelect.value=pref}catch{}
+const selected=()=>ageGroups.find(g=>g.id===ageSelect.value)||ageGroups[0];
+const isRecommended=g=>selected().id==='all'||g.recommendedGroups.includes(selected().id);
+const href=g=>{const base='arcade/play.html?game='+encodeURIComponent(g.id);return selected().level===null?base:base+'&level='+selected().level};
+let filter='All games';const tab=root.querySelector('.arcade-tabs'),list=root.querySelector('#arcade-list'),search=root.querySelector('#arcade-filter');
+menu.querySelector(':scope > h2').hidden=true;
+for(const category of categories){const b=document.createElement('button');b.type='button';b.textContent=category;b.onclick=()=>{filter=category;render()};tab.append(b)}
+const originalWrap=document.createElement('div');originalWrap.className='arcade-original';originalWrap.append(original);
+const originalAge=document.createElement('span');originalAge.className='age-badge';originalAge.textContent='Ages 6+ · Fixed 4 × 4';original.querySelector('.caption > span').append(originalAge);
+const cards=new Map(games.map(g=>{
+ const a=document.createElement('a');a.className='arcade-card tone-'+g.tone;
+ a.innerHTML='<span class="arcade-icon" aria-hidden="true">'+g.icon+'</span><span class="arcade-info"><strong>'+g.name+'</strong><small>'+g.description+'</small><span class="age-badge">Ages '+g.ageFrom+'+</span></span><span class="arcade-arrow" aria-hidden="true">›</span>';
+ return[g.id,a]
+}));
+const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+function render(){
+ const q=search.value.toLowerCase().trim(),band=selected(),filterRecommended=band.id!=='all'&&recommended.checked;
+ ageTip.textContent=band.tip+' All games and levels remain available.';recommended.disabled=band.id==='all';if(recommended.disabled)recommended.checked=false;
+ const candidates=games.filter(isRecommended),daily=candidates[day%candidates.length]||games[day%games.length];root.querySelector('#arcade-daily').href=href(daily);root.querySelector('#arcade-daily-name').textContent=daily.name;
+ for(const g of games){const a=cards.get(g.id);a.href=href(g);const badge=a.querySelector('.age-badge');badge.textContent='Ages '+g.ageFrom+'+'+(band.id!=='all'&&isRecommended(g)?' · Recommended':'');badge.classList.toggle('recommended',band.id!=='all'&&isRecommended(g))}
+ originalAge.textContent='Ages 6+ · Fixed 4 × 4'+(band.id!=='all'&&isRecommended(sudokuInfo)?' · Recommended':'');
+ originalAge.classList.toggle('recommended',band.id!=='all'&&isRecommended(sudokuInfo));
+ let count=0;tab.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(categories[i]===filter)));list.replaceChildren();
+ for(const cat of categories.slice(1)){
+  if(filter!=='All games'&&filter!==cat)continue;
+  const visible=games.filter(g=>g.category===cat&&(g.name+' '+g.description).toLowerCase().includes(q)&&(!filterRecommended||isRecommended(g)));
+  const sudoku=cat==='Logic & Brain'&&'starry sudoku 4 × 4 puzzle'.includes(q)&&(!filterRecommended||isRecommended(sudokuInfo));
+  if(!visible.length&&!sudoku)continue;
+  const group=document.createElement('section');group.className='arcade-group';const h=document.createElement('h3');h.textContent=cat;group.append(h);const grid=document.createElement('div');grid.className='arcade-grid';
+  if(sudoku){grid.append(originalWrap);count++}visible.forEach(g=>grid.append(cards.get(g.id)));count+=visible.length;group.append(grid);list.append(group)
+ }
+ root.querySelector('#arcade-empty').hidden=!!count;
+}
+ageSelect.onchange=()=>{try{sessionStorage.setItem('iamaran:recommended-age',ageSelect.value)}catch{}recommended.checked=false;render()};
+recommended.onchange=render;search.addEventListener('input',render);
+root.querySelector('#arcade-progress').onclick=()=>location.href='arcade/play.html#progress';
+root.querySelector('#arcade-share').onclick=async()=>{
+ const url=new URL('./',location.href).href, status=root.querySelector('#share-status');status.hidden=false;
+ try{if(navigator.share){await navigator.share({title:'iAmaran Games',text:'26 family-friendly games for all ages 4+.',url});status.textContent='Share options opened.';return}}catch(err){if(err?.name==='AbortError'){status.hidden=true;return}}
+ try{await navigator.clipboard.writeText(url);status.textContent='Game link copied. Share it with anyone.'}catch{status.textContent='Copy this link: '+url}
+};
+// Public visitors can use the legacy Sudoku nickname flow without providing a real name.
+const entry=document.getElementById('entry'),nickname=document.getElementById('nickname');
+nickname.placeholder='Nickname (not your real name)';
+const privacyNote=entry.querySelector('small');privacyNote.textContent='Use a nickname, or play as Guest. Your puzzle is saved on this browser only. People using the same nickname on this device share that puzzle.';
+const guest=document.createElement('button');guest.type='button';guest.className='sudoku-guest';guest.textContent='Play as Guest';guest.onclick=()=>{nickname.value='Guest';if(entry.requestSubmit)entry.requestSubmit();else entry.querySelector('button[type="submit"],button:not([type])').click()};entry.append(guest);
+// This navigation is on the nickname screen only; it does not modify the Sudoku puzzle logic.
+document.getElementById('cancel').onclick=()=>{document.getElementById('player').hidden=true;menu.hidden=false;nickname.value='';document.getElementById('error').textContent='';original.focus()};
+render()
+})();

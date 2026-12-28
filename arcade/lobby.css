@@ -1,0 +1,49 @@
+#lobby:has(#menu:not([hidden])){width:min(94vw,1060px);text-align:left;margin:24px auto 46px}
+#lobby:has(#menu:not([hidden]))>.brand{justify-content:flex-start;font-size:25px;padding:0 4px}
+#arcade-menu{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+.arcade-intro{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#4c3aa2,#7561dc);color:white;border-radius:28px;margin:24px 0 20px;padding:clamp(20px,5vw,38px);box-shadow:0 8px 0 #46349b25;overflow:hidden}
+#lobby .arcade-intro h2{font-size:clamp(29px,5vw,48px);margin:5px 0;letter-spacing:-1.5px}
+.arcade-intro p{margin:8px 0;font-weight:600;font-size:clamp(14px,2vw,17px)}
+.arcade-intro .arcade-kicker{font-size:11px;letter-spacing:2px;color:#e0d8ff}
+.arcade-mascot{font-size:clamp(66px,12vw,130px);line-height:1;filter:drop-shadow(0 10px 0 #34256b35);transform:rotate(-8deg)}
+.arcade-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.arcade-toolbar label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.arcade-toolbar input{flex:1;min-width:140px;margin:0;font-size:16px;padding:13px 15px;background:#fff9;border-color:#d4c9fa}
+.arcade-toolbar button{padding:0 16px;min-height:48px;color:#5542a7}
+.arcade-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;margin:0 0 8px;scrollbar-width:thin}
+.arcade-tabs button{white-space:nowrap;padding:0 17px;border-radius:24px;font-size:13px;min-height:37px;box-shadow:none;background:#ffffff97;border:1px solid #d8cff8}
+.arcade-tabs button[aria-pressed=true]{background:#5945ba;color:white;border-color:#5945ba}
+.arcade-group{margin:23px 0 30px}
+.arcade-group h3{font-size:21px;letter-spacing:-.5px;margin:0 0 12px}
+.arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.arcade-card,.arcade-original #choose{display:flex;align-items:center;gap:13px;min-height:104px;background:#fff9fe;border:1px solid #fff;border-radius:20px;padding:12px;text-decoration:none;color:#32296c;box-shadow:0 4px 0 #d1c8eb,0 7px 16px #4d3a7510;transition:transform .14s,box-shadow .14s}
+.arcade-card:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c3b6e6}
+.arcade-icon,.arcade-original .art{display:grid;place-items:center;flex:0 0 72px;width:72px;height:72px;border-radius:17px;font-size:38px}
+.arcade-card.tone-mint .arcade-icon{background:#ccefe1}.arcade-card.tone-peach .arcade-icon{background:#ffe4b8}.arcade-card.tone-lilac .arcade-icon{background:#e9dfff}.arcade-card.tone-pink .arcade-icon{background:#ffd9e8}.arcade-card.tone-sky .arcade-icon{background:#d8eaff}
+.arcade-info{display:grid;gap:5px;flex:1;min-width:0}
+.arcade-info strong{font-size:17px;line-height:1.2}.arcade-info small,.arcade-original .caption small{font-size:13px;color:#71678f;line-height:1.3;margin:0;font-weight:600}
+.arcade-arrow{color:#8067d5;font-size:29px;padding-right:2px}
+.arcade-original #choose{width:100%;text-align:left}
+.arcade-original .art:before,.arcade-original .art:after,.arcade-original .art img{display:none}
+.arcade-original .tiles{width:52px;gap:2px;padding:3px}.arcade-original .tiles b{font-size:15px}
+.arcade-original .caption{flex:1;font-size:17px;padding:0;letter-spacing:0;gap:5px}.arcade-original .caption .cta{font-size:12px;padding:9px 12px}
+.arcade-foot{text-align:center;color:#73638d;font-size:13px;margin-top:30px}
+@media(max-width:480px){#lobby:has(#menu:not([hidden])){margin-top:12px;width:92vw}.arcade-intro{padding:20px;margin:16px 0}.arcade-mascot{font-size:61px}.arcade-grid{grid-template-columns:1fr}.arcade-card,.arcade-original #choose{min-height:94px}}
+.arcade-daily{display:flex;align-items:center;gap:10px;background:#fff9df;border:1px solid #f2d28c;color:#6e4b24;border-radius:15px;padding:13px 17px;margin-bottom:15px;text-decoration:none;box-shadow:0 3px #eadbb5;font-size:14px}.arcade-daily span:nth-child(2){margin-left:auto;text-align:right;font-weight:800}.arcade-daily span:last-child{font-size:24px;line-height:1}
+.age-guide{border:1px solid #fff;background:#ffffffb8;border-radius:19px;padding:17px;margin:0 0 16px;box-shadow:0 4px #d8cfed}
+.age-guide-head{display:flex;justify-content:space-between;align-items:center;gap:17px;flex-wrap:wrap}
+.age-guide h3{margin:0 0 4px;font-size:19px;letter-spacing:-.4px}
+.age-guide-head p{margin:0;font-size:13px;color:#655b86;font-weight:600;line-height:1.4}
+.age-guide-head label{font-size:12px;font-weight:800;display:grid;gap:5px;min-width:126px}
+.age-guide select{font:inherit;font-size:14px;padding:10px;border:1px solid #d7c9f6;border-radius:10px;background:white;color:#32296c}
+.age-tip{color:#5b4a96;font-size:13px;font-weight:700;line-height:1.4;margin:12px 0 8px}
+.recommend-toggle{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#655b86}
+.recommend-toggle input{width:19px;height:19px;accent-color:#634cc8;padding:0;margin:0}
+.age-badge{font-size:11px;line-height:1.35;color:#5a5080;font-weight:750;display:inline-block;letter-spacing:0}
+.age-badge.recommended{color:#08785c}
+.arcade-original .caption .age-badge{display:block;margin-top:4px}
+.arcade-foot{line-height:1.65}.arcade-foot a{color:#5542a7}
+#share-status{font-size:13px;margin:0 0 10px;color:#5143aa;overflow-wrap:anywhere}
+#entry .sudoku-guest{background:#eee8ff;color:#5542a7;margin-top:10px;box-shadow:0 4px #cbc0ef}
+#arcade-age:focus-visible,.arcade-card:focus-visible{outline:3px solid #9270eb;outline-offset:3px}
+@media(max-width:480px){.age-guide-head{gap:10px}.age-guide-head label{width:100%}.arcade-toolbar{gap:8px}.arcade-toolbar input{flex-basis:100%}.arcade-toolbar button{flex:1}}
