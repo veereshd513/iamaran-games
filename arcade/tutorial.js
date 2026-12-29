@@ -8,7 +8,7 @@ modal.innerHTML=`<div class="tutorial-head"><div><p class="tutorial-eyebrow">Lea
 <div class="tutorial-switch" role="group" aria-label="Tutorial type"><button type="button" id="tutorial-instructions">🔊 Instructions</button><button type="button" id="tutorial-demo">▶ Watch demo</button></div>
 <section id="tutorial-reading"><ol id="tutorial-steps"></ol><button type="button" id="tutorial-listen" class="tutorial-listen">🔊 Listen to instructions</button></section>
 <section id="tutorial-watching" hidden><div class="tutorial-stepbar"><span id="tutorial-step"></span><span id="tutorial-dots"></span></div><div class="tutorial-visual" id="tutorial-visual" aria-hidden="true"></div><p id="tutorial-caption" aria-live="polite"></p><div class="tutorial-nav"><button type="button" id="tutorial-prev">‹ Back</button><button type="button" id="tutorial-autoplay">Pause demo</button><button type="button" id="tutorial-next">Next ›</button></div><div class="tutorial-audio-row"><button type="button" id="tutorial-speak-step">🔊 Hear this step</button><button type="button" id="tutorial-narration" aria-pressed="true">Voice on</button></div></section>
-<p id="tutorial-voice-status" role="status"></p><div class="tutorial-bottom"><button type="button" id="tutorial-play" class="tutorial-primary">Play game →</button></div>`;
+<p id="tutorial-voice-status" role="status"></p><div class="tutorial-bottom"><button type="button" id="tutorial-play" class="tutorial-primary">Play game →</button><small class="product-credit">A product from iAmaran LLC</small></div>`;
 document.body.append(modal);
 const q=id=>modal.querySelector('#tutorial-'+id);
 function clearTimer(){if(timer){clearTimeout(timer);timer=0}}

@@ -1,4 +1,4 @@
-# iAmaran Games v2.6 – GT & Reasoning Edition
+# iAmaran Games v2.7 – Product Attribution
 
 38 family-friendly games: the original Starry Sudoku, 25 existing arcade games, and 12 new GT-style reasoning games in six categories. Recommended for ages 4 and up, with adult assistance for younger children and no upper age restriction.
 
@@ -19,6 +19,10 @@
 - Age guidance is an informal suitability recommendation, not an official age rating or a promise of cognitive improvement. Some levels remain elementary even at Expert; older players may prefer the logic, memory and concentration games.
 - Before sharing widely, review the hosting provider's privacy/logging behavior and applicable requirements for child-directed public games. The included privacy page accurately describes this source code but is not a verification of hosting settings or legal compliance.
 
+## Product attribution (v2.7)
+- Every page and game screen displays the exact footer credit: **A product from iAmaran LLC**.
+- The credit appears on the home/player selection screen, Sudoku, all 37 arcade game screens, progress, privacy, and the tutorial/demo dialog. The homepage and offline cache are versioned v2.7. Gameplay, saved progress, navigation and question narration are unchanged.
+
 ## GT & Reasoning (v2.6)
 - Twelve original, randomized practice games cover verbal relationships, visual patterns and matrices, categorization, quantitative reasoning, spatial reasoning, sequencing and deduction.
 - Choose the GT & Reasoning tab, then a grade recommendation: Pre-K (8 picture-friendly games, Easy), Kindergarten (11 games, Easy), Grades 1–2 (all 12, Medium), Grades 3–5 (all 12, Hard), or Grades 5+ / challenge (all 12, Expert). The grade selector recommends starting difficulty and filters the GT list; any game and level remain available via All games.
@@ -35,7 +39,7 @@
 - All 38 game cards and the Daily Game shortcut have a matching purple Play label. The whole card is still clickable; links keep their original game and difficulty destinations.
 - Sudoku and the other game screens use the same white All Games button at the top left. Sudoku returns to the home menu through its existing save-and-home handler; the arcade button returns to the home page. Existing player selection and game progress are retained.
 - All v2.4 Read Question, Help and Demo controls remain available. The v2.5 change did not alter gameplay; v2.6 updates Word Search selection and adds 12 games.
-- The current offline cache is versioned to v2.6. If an installed Home Screen app shows the older appearance, open it while online, then close and reopen it after the update. Do not clear website data if you want to retain scores.
+- The current offline cache is versioned to v2.7. If an installed Home Screen app shows the older appearance, open it while online, then close and reopen it after the update. Do not clear website data if you want to retain scores.
 
 ## Read Question (v2.4)
 - Every game, including the original Starry Sudoku, has a dedicated 🔊 Read question button beside its current question or task. Tap once to hear it, tap again while speaking to stop, or tap after it finishes to repeat.
