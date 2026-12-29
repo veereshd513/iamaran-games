@@ -77,3 +77,6 @@
 @media(max-width:420px){#iamaran-tutorial{padding:14px;border-radius:20px}#iamaran-tutorial .tutorial-visual{padding:10px 5px;min-height:130px}#iamaran-tutorial .td-grid{max-width:220px}#iamaran-tutorial .td-sudoku{max-width:205px}#iamaran-tutorial .td-cell{font-size:22px}#iamaran-tutorial #tutorial-caption{font-size:15px;min-height:43px}#iamaran-tutorial li{font-size:15px;padding:10px}}
 #game footer #help,#game footer #sudoku-demo{min-width:0;flex:1.15;font-size:clamp(12px,3.4vw,14px);padding:6px}
 #game footer #fresh{flex:1.6;font-size:clamp(12px,3.4vw,14px);padding:6px}
+.td-gt-mini{display:grid;grid-template-columns:repeat(var(--td-gt-cols),minmax(0,1fr));gap:2px;width:54px;padding:3px;background:#e8e4f6;border-radius:4px}
+.td-gt-mini i{display:block;aspect-ratio:1;background:white;border:1px solid #d9cfee;border-radius:2px}
+.td-gt-mini i.td-gt-filled{background:#674dc9;border-color:#5942aa}

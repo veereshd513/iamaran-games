@@ -22,14 +22,14 @@
 .arcade-card.tone-mint .arcade-icon{background:#ccefe1}.arcade-card.tone-peach .arcade-icon{background:#ffe4b8}.arcade-card.tone-lilac .arcade-icon{background:#e9dfff}.arcade-card.tone-pink .arcade-icon{background:#ffd9e8}.arcade-card.tone-sky .arcade-icon{background:#d8eaff}
 .arcade-info{display:grid;gap:5px;flex:1;min-width:0}
 .arcade-info strong{font-size:17px;line-height:1.2}.arcade-info small,.arcade-original .caption small{font-size:13px;color:#71678f;line-height:1.3;margin:0;font-weight:600}
-.arcade-arrow{color:#8067d5;font-size:29px;padding-right:2px}
+.arcade-info strong,.arcade-original .caption>span:first-child{min-width:0;overflow-wrap:anywhere}
 .arcade-original #choose{width:100%;text-align:left}
 .arcade-original .art:before,.arcade-original .art:after,.arcade-original .art img{display:none}
 .arcade-original .tiles{width:52px;gap:2px;padding:3px}.arcade-original .tiles b{font-size:15px}
-.arcade-original .caption{flex:1;font-size:17px;padding:0;letter-spacing:0;gap:5px}.arcade-original .caption .cta{font-size:12px;padding:9px 12px}
+.arcade-original .caption{flex:1;font-size:17px;padding:0;letter-spacing:0;gap:5px}.arcade-original .caption .cta,.arcade-card .arcade-play,.arcade-daily .arcade-play{display:inline-flex;justify-content:center;align-items:center;flex:0 0 auto;min-width:49px;min-height:36px;padding:9px 12px;border-radius:15px;font-size:12px;font-weight:800;line-height:1.2;background:#654bc9;color:#fff;box-shadow:0 4px #493599;white-space:nowrap}
 .arcade-foot{text-align:center;color:#73638d;font-size:13px;margin-top:30px}
 @media(max-width:480px){#lobby:has(#menu:not([hidden])){margin-top:12px;width:92vw}.arcade-intro{padding:20px;margin:16px 0}.arcade-mascot{font-size:61px}.arcade-grid{grid-template-columns:1fr}.arcade-card,.arcade-original #choose{min-height:94px}}
-.arcade-daily{display:flex;align-items:center;gap:10px;background:#fff9df;border:1px solid #f2d28c;color:#6e4b24;border-radius:15px;padding:13px 17px;margin-bottom:15px;text-decoration:none;box-shadow:0 3px #eadbb5;font-size:14px}.arcade-daily span:nth-child(2){margin-left:auto;text-align:right;font-weight:800}.arcade-daily span:last-child{font-size:24px;line-height:1}
+.arcade-daily{display:flex;align-items:center;gap:10px;background:#fff9df;border:1px solid #f2d28c;color:#6e4b24;border-radius:15px;padding:13px 17px;margin-bottom:15px;text-decoration:none;box-shadow:0 3px #eadbb5;font-size:14px}.arcade-daily span:nth-child(2){margin-left:auto;text-align:right;font-weight:800;min-width:0;overflow-wrap:anywhere}
 .age-guide{border:1px solid #fff;background:#ffffffb8;border-radius:19px;padding:17px;margin:0 0 16px;box-shadow:0 4px #d8cfed}
 .age-guide-head{display:flex;justify-content:space-between;align-items:center;gap:17px;flex-wrap:wrap}
 .age-guide h3{margin:0 0 4px;font-size:19px;letter-spacing:-.4px}

@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iAmaran Games – Play, Learn & Challenge Yourself</title><meta name="description" content="26 family-friendly brain, learning and concentration games for kids, teens and adults ages 4 and up. Play as a guest and choose your challenge."><meta property="og:title" content="iAmaran Games"><meta property="og:description" content="26 free-to-play family-friendly games for ages 4 and up. Choose your challenge."><meta property="og:type" content="website">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iAmaran Games – Play, Learn & Challenge Yourself</title><meta name="description" content="38 family-friendly brain, learning and concentration games for kids, teens and adults ages 4 and up. Play as a guest and choose your challenge."><meta property="og:title" content="iAmaran Games"><meta property="og:description" content="38 free-to-play family-friendly games for ages 4 and up. Choose your challenge."><meta property="og:type" content="website">
 <link rel=manifest href=app.webmanifest><link rel=apple-touch-icon href=icon180.png><link rel=icon href=star.svg><meta name=theme-color content="#d9eaff">
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:linear-gradient(#d4eaff,#eee6ff 65%,#ffe5f2);color:#32296c;font:700 16px ui-rounded,'Trebuchet MS',sans-serif;padding:max(10px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
@@ -28,7 +28,7 @@ p{margin:2.3dvh 0 1.6dvh;font-size:15px}#keys button{flex:1;font-size:32px;font-
 .caption small{margin-top:5px;font-size:14px;letter-spacing:0}
 .cta{display:block;background:#654bc9;color:white;padding:13px 20px;border-radius:15px;font-size:18px;box-shadow:0 4px #493599;letter-spacing:0}
 form{padding:26px;text-align:left}label{font-size:17px}input{width:100%;padding:15px;border:2px solid #cdc5f5;border-radius:13px;font:inherit;font-size:20px;margin:10px 0 0;color:inherit}input:focus{outline:3px solid #faaf48}form small{font-size:14px;line-height:1.5;margin:10px 0 22px}form button{width:100%}#cancel{margin-top:24px;padding:0 22px}
-#playerbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:16px}#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#home{padding:0 15px;flex-shrink:0}#error{color:#ae1937}
+#playerbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:16px}#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#home{flex-shrink:0}#error{color:#ae1937}
 dialog h2{overflow-wrap:anywhere}
 @media(max-height:760px){main{width:min(88vw,43dvh)}nav{margin:8px 0}#playerbar{margin-bottom:7px}footer{margin-top:14px}small{margin-top:10px}}
 </style>
@@ -42,10 +42,10 @@ dialog h2{overflow-wrap:anywhere}
 <input id=nickname autocomplete=off maxlength=20 placeholder="Type a nickname" required enterkeyhint=go>
 <div role=alert id=error></div><small>Use the same nickname on this device to continue your puzzle.</small>
 <button class=cta>Play Sudoku</button></form><button id=cancel>Back to games</button></div></section>
-<main hidden id=game><div id=playerbar><button id=home>Games</button><span id=who></span></div><header><h1><img src=star.svg alt="">Starry Sudoku</h1><button id=sound aria-label="Toggle sound">🔊</button><button id=full aria-label="Full screen">⛶</button></header>
+<main hidden id=game><div id=playerbar><button type=button id=home class="all-games-button">All Games</button><span id=who></span></div><header><h1><img src=star.svg alt="">Starry Sudoku</h1><button id=sound aria-label="Toggle sound">🔊</button><button id=full aria-label="Full screen">⛶</button></header>
 <nav><span id=score></span><span id=clock>00:00</span><button id=pause>Ⅱ Pause</button></nav>
-<div id=grid></div><p id=hint aria-live=polite>Tap a square, then pick a number.</p>
+<div id=grid></div><div class="question-line"><p id=hint aria-live=polite>Tap a square, then pick a number.</p><button type=button class="question-reader" id="sudoku-question">🔊 Read question</button></div><p class="question-status" id="sudoku-question-status" role="status" hidden></p>
 <div id=keys><button>1</button><button>2</button><button>3</button><button>4</button></div>
 <footer><button id=help>How to play</button><button id=fresh>↻ New game</button></footer><small id=statusLine></small></main>
 <dialog id=pop><img src=star.svg alt=""><h2></h2><p></p><button id=back>Resume</button><button id=next>New game</button></dialog>
-<script src=game.js></script><link rel=stylesheet href=arcade/lobby.css><script src=arcade/catalog.js></script><script src=arcade/profile.js></script><script src=arcade/lobby.js></script><link rel=stylesheet href=arcade/tutorial.css><script src=arcade/tutorial-data.js></script><script src=arcade/tutorial.js></script><script src=arcade/sudoku-guide.js></script></html>
+<script src=game.js></script><link rel=stylesheet href=arcade/lobby.css><link rel=stylesheet href=arcade/gt.css><script src=arcade/catalog.js></script><script src=arcade/profile.js></script><script src=arcade/lobby.js></script><link rel=stylesheet href=arcade/tutorial.css><script src=arcade/tutorial-data.js></script><script src=arcade/gt-tutorials.js></script><script src=arcade/tutorial.js></script><link rel=stylesheet href=arcade/question-voice.css><link rel=stylesheet href=arcade/navigation.css><script src=arcade/question-voice.js></script><script src=arcade/sudoku-guide.js></script></html>

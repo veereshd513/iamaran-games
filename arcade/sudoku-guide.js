@@ -3,11 +3,22 @@
 'use strict';
 const by=id=>document.getElementById(id),help=by('help'),pop=by('pop'),panel=by('game');
 // The original pagehide handler requires a live Sudoku board.
-const originalPageHide=window.onpagehide;window.onpagehide=e=>{if(!panel.hidden&&originalPageHide)originalPageHide(e)};
+const voice=window.IAMARAN_QUESTION_VOICE;
+const reader=voice.create(by('sudoku-question'),by('sudoku-question-status'),{
+ text:()=>voice.sudokuText(by('hint').textContent),
+ canRead:()=>!panel.hidden&&!pop.open&&!window.IAMARAN_GUIDE.isOpen()
+});
+const observe=new MutationObserver(()=>reader.refresh());
+observe.observe(panel,{attributes:true,attributeFilter:['hidden']});
+observe.observe(pop,{attributes:true,attributeFilter:['open']});
+observe.observe(by('hint'),{childList:true,characterData:true,subtree:true});
+const tutorial=by('iamaran-tutorial');if(tutorial)observe.observe(tutorial,{attributes:true,attributeFilter:['open']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)reader.stop()});
+const originalPageHide=window.onpagehide;window.onpagehide=e=>{reader.stop();if(!panel.hidden&&originalPageHide)originalPageHide(e)};
 function hooks(){
  let resumeWasNeeded=false;
  return {before:()=>{
-  if(!panel.hidden&&!pop.open){by('pause').click();resumeWasNeeded=pop.open}
+  reader.stop();if(!panel.hidden&&!pop.open){by('pause').click();resumeWasNeeded=pop.open}
  },after:()=>{if(resumeWasNeeded&&!document.hidden&&!panel.hidden&&pop.open&&!by('back').hidden)by('back').click()}};
 }
 help.textContent='🔊 Help';help.setAttribute('aria-label','Listen to Sudoku instructions');help.onclick=()=>window.IAMARAN_GUIDE.open('sudoku','instructions',hooks());

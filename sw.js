@@ -1,6 +1,6 @@
-// iAmaran Games v2.3: preserve Sudoku assets and cache all new arcade files.
-const cacheName='iamaran-games-v2.3';
-const assets=['./','index.html','game.js','star.svg','icon180.png','icon192.png','icon512.png','app.webmanifest','arcade/lobby.css','arcade/lobby.js','arcade/catalog.js','arcade/play.html','arcade/play.css','arcade/play.js','arcade/games.js','privacy.html','arcade/privacy.js','arcade/tutorial.css','arcade/tutorial-data.js','arcade/tutorial.js','arcade/sudoku-guide.js','arcade/profile.js'];
+// iAmaran Games v2.6: preserve Sudoku assets and cache all new arcade files.
+const cacheName='iamaran-games-v2.6';
+const assets=['./','index.html','game.js','star.svg','icon180.png','icon192.png','icon512.png','app.webmanifest','arcade/lobby.css','arcade/lobby.js','arcade/catalog.js','arcade/play.html','arcade/play.css','arcade/play.js','arcade/games.js','privacy.html','arcade/privacy.js','arcade/tutorial.css','arcade/tutorial-data.js','arcade/tutorial.js','arcade/sudoku-guide.js','arcade/profile.js','arcade/question-voice.js','arcade/question-voice.css','arcade/navigation.css','arcade/gt.css','arcade/gt-games.js','arcade/gt-tutorials.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key!==cacheName&&(key.startsWith('starry-v')||key.startsWith('iamaran-games-v')))await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{
