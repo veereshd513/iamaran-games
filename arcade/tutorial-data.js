@@ -95,9 +95,9 @@ window.IAMARAN_TUTORIALS={
   frame('Cat begins with C. Then tap A, then T.',big('🐱')+grid(['C','?','?'],3,[1])+choices(['T','A','P'],[1])),
   frame('C, A, T spells cat. Well done!',big('🐱')+grid(['C','A','T'],3,[],[0,1,2]))
  ]),
- words:tutorial('Word Search',['Look at the word list and find one word in the letters.','Tap its first letter, then its last letter in a straight line.','Find every word on the list.'],[
+ words:tutorial('Word Search',['Look at the word list and find one word in the letters.','Tap its first and last letters, tap letters in order, or drag along a straight line.','Find every word on the list.'],[
   frame('The word list says CAT. Look for C, A, T together.',label('Find: CAT')+grid(wordBoard,3)),
-  frame('Tap C, the first letter, and T, the last letter.',label('Find: CAT')+grid(wordBoard,3,[0,2])),
+  frame('Tap C then T, tap C-A-T one letter at a time, or drag from C to T.',label('Find: CAT')+grid(wordBoard,3,[0,2])),
   frame('The whole word turns green. Find the next word.',label('✓ CAT')+grid(wordBoard,3,[],[0,1,2]))
  ]),
  phonics:tutorial('Phonics Challenge',['Look at the picture or tap Listen.','Think about the first sound in the word.','Tap the letter or letters that make that sound.'],[

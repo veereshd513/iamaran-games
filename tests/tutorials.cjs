@@ -22,8 +22,8 @@ class Utterance{constructor(text){this.text=text}}
 win.SpeechSynthesisUtterance=Utterance;win.speechSynthesis={cancel(){},getVoices(){return[]},speak(u){spoken.push(u.text);u.onend?.()}};
 win.addEventListener=(k,fn)=>events[k]=fn;
 const ctx={window:win,document:doc,SpeechSynthesisUtterance:Utterance,sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v)},setTimeout:fn=>{const id=++timerId;timers.set(id,fn);return id},clearTimeout:id=>timers.delete(id)};
-vm.runInNewContext(source('catalog.js'),ctx);vm.runInNewContext(source('tutorial-data.js'),ctx);vm.runInNewContext(source('tutorial.js'),ctx);
-const guides=win.IAMARAN_TUTORIALS,ids=['sudoku',...win.IAMARAN_GAMES.map(g=>g.id)];assert.equal(Object.keys(guides).length,26);
+vm.runInNewContext(source('catalog.js'),ctx);vm.runInNewContext(source('tutorial-data.js'),ctx);vm.runInNewContext(source('gt-tutorials.js'),ctx);vm.runInNewContext(source('tutorial.js'),ctx);
+const guides=win.IAMARAN_TUTORIALS,ids=['sudoku',...win.IAMARAN_GAMES.map(g=>g.id)];assert.equal(Object.keys(guides).length,38);
 const q=n=>dialog.querySelector('#tutorial-'+n);
 for(const id of ids){
  const g=guides[id];assert(g&&g.steps.length===3&&g.frames.length===3,id);
@@ -41,4 +41,4 @@ for(const id of ids){
 const prior=spoken.length;assert(win.IAMARAN_GUIDE.offerOnce('memory'));assert.equal(prior,spoken.length,'first visit does not autoplay voice');q('close').click();assert(!win.IAMARAN_GUIDE.offerOnce('memory'));
 delete win.speechSynthesis;assert(win.IAMARAN_GUIDE.open('odd','instructions'));assert(q('voice-status').textContent.includes('unavailable'));q('close').click();
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),assets=sw.match(/const assets=\[(.*?)\];/)[1];for(const m of assets.matchAll(/'([^']+)'/g))assert(fs.existsSync(path.join(root,m[1])),m[1]);
-console.log('26 tutorials: instructions, spoken narration, 78 example frames, autoplay, manual navigation, replay, close hooks, first-visit guide and unsupported-voice fallback passed.');
+console.log('38 tutorials: instructions, spoken narration, 114 example frames, autoplay, manual navigation, replay, close hooks, first-visit guide and unsupported-voice fallback passed.');

@@ -23,7 +23,19 @@ window.IAMARAN_GAMES = [
  ['finder','Focus Finder','🎯','Focus & Concentration','Find every matching symbol.','sky'],
  ['position','Remember the Position','⭐','Focus & Concentration','Remember where the stars were.','peach'],
  ['instructions','Follow the Instructions','🧭','Focus & Concentration','Follow the steps in order.','lilac'],
- ['balance','Balance Tower','🧱','Focus & Concentration','Stack moving blocks carefully.','pink']
+ ['balance','Balance Tower','🧱','Focus & Concentration','Stack moving blocks carefully.','pink'],
+ ['gt_analogy','Picture Relationships','🔗','GT & Reasoning','Find the missing picture partner.','sky'],
+ ['gt_category','Category Detective','🧺','GT & Reasoning','Discover what belongs together.','mint'],
+ ['gt_rule','Shape Rule Detective','🔷','GT & Reasoning','Match a color and shape rule.','lilac'],
+ ['gt_matrix','Visual Matrix','🧩','GT & Reasoning','Complete a grid using its rule.','peach'],
+ ['gt_story','Story Sequence','📖','GT & Reasoning','Put picture events in order.','pink'],
+ ['gt_quantity','Quantity Detective','🔢','GT & Reasoning','Compare groups of dots.','mint'],
+ ['gt_scale','Balance the Scale','⚖️','GT & Reasoning','Find the missing amount to make both sides equal.','peach'],
+ ['gt_location','Location Logic','🧭','GT & Reasoning','Follow clues to the right picture.','sky'],
+ ['gt_rotate','Shape Rotation','🔄','GT & Reasoning','Imagine turning a picture.','sky'],
+ ['gt_mirror','Mirror Match','🪞','GT & Reasoning','Find the flipped picture.','pink'],
+ ['gt_logic','Logic Clue Challenge','🕵️','GT & Reasoning','Use clues to work out an order.','mint'],
+ ['gt_fold','Fold & Punch','📄','GT & Reasoning','Imagine unfolding paper with holes.','lilac']
 ].map(([id,name,icon,category,description,tone])=>({id,name,icon,category,description,tone}));
 
 // Age bands are recommendations only. No date of birth or exact age is required.
@@ -47,3 +59,19 @@ window.IAMARAN_GAMES.forEach(g=>{
  ];
 });
 window.IAMARAN_SUDOKU={id:'sudoku',name:'Starry Sudoku',ageFrom:6,recommendedGroups:['6-8','9-12','13-17','18+'],fixedDifficulty:true};
+
+window.IAMARAN_GT_CATEGORY='GT & Reasoning';
+window.IAMARAN_GT_GRADES=[
+ {id:'all',label:'All grade levels',rank:null,level:null,tip:'Choose any GT game and difficulty.'},
+ {id:'prek',label:'Pre-K (ages 4–5)',rank:0,level:0,tip:'Start with picture matching, categories, counting and simple relationships.'},
+ {id:'k',label:'Kindergarten',rank:1,level:0,tip:'Try visual reasoning and simple clues. A grown-up can help.'},
+ {id:'g12',label:'Grades 1–2',rank:2,level:1,tip:'Explore longer sequences, matrices, rotations and paper folds.'},
+ {id:'g35',label:'Grades 3–5',rank:3,level:2,tip:'Try harder clues, multi-step reasoning and spatial puzzles.'},
+ {id:'g5plus',label:'Grades 5+ / challenge',rank:4,level:3,tip:'Try Expert for longer and more complex reasoning challenges.'}
+];
+const gtMinimum={gt_analogy:0,gt_category:0,gt_rule:0,gt_matrix:0,gt_story:0,gt_quantity:0,gt_scale:0,gt_location:0,gt_rotate:1,gt_mirror:1,gt_logic:1,gt_fold:2};
+window.IAMARAN_GAMES.filter(g=>g.category===window.IAMARAN_GT_CATEGORY).forEach(g=>{
+ g.gtMinGrade=gtMinimum[g.id];g.gtGradeLabel=['Pre-K+','Kindergarten+','Grade 1+'][g.gtMinGrade];
+ g.ageFrom=[4,5,6][g.gtMinGrade];
+ g.recommendedGroups=[...(g.ageFrom<=5?['4-5']:[]),'6-8','9-12','13-17','18+'];
+});
