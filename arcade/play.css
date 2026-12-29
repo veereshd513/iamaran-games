@@ -35,3 +35,11 @@ main{max-width:780px;margin:18px auto}.game-heading{display:flex;align-items:cen
 .privacy-card p,.privacy-card li{font-size:15px;line-height:1.65;color:#51486f}
 .privacy-card ul{padding-left:20px}
 .privacy-card .danger-button{color:#972744;background:#ffe8ef;box-shadow:0 3px #f0c9d6}
+.learn-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 15px}
+.learn-actions button{min-height:49px;font-size:15px;font-weight:850;background:#e4f4ff;color:#245d9c;box-shadow:0 3px #c5dfee}
+.learn-actions button:last-child{background:#ebe3ff;color:#5942ad;box-shadow:0 3px #d9c9f5}
+.game-actions #reset{flex:1}
+.active-game-player{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#f9f6ff;border:1px solid #e7def7;border-radius:12px;margin:0 0 12px;font-size:13px;color:#645783}
+.active-game-player span{min-width:0;overflow-wrap:anywhere}.active-game-player strong{color:#3d3078;font-size:15px}
+.active-game-player a{font-size:12px;font-weight:800;white-space:nowrap}
+.controls label{flex:1}

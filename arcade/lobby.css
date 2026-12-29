@@ -47,3 +47,21 @@
 #entry .sudoku-guest{background:#eee8ff;color:#5542a7;margin-top:10px;box-shadow:0 4px #cbc0ef}
 #arcade-age:focus-visible,.arcade-card:focus-visible{outline:3px solid #9270eb;outline-offset:3px}
 @media(max-width:480px){.age-guide-head{gap:10px}.age-guide-head label{width:100%}.arcade-toolbar{gap:8px}.arcade-toolbar input{flex-basis:100%}.arcade-toolbar button{flex:1}}
+.player-choice{margin:0 0 18px;background:#fff;border:1px solid #e9def9;border-radius:22px;padding:18px;box-shadow:0 4px #d8cfed}
+.player-choice h3{font-size:24px;letter-spacing:-.7px;margin:0 0 5px}
+.player-choice #profile-entry>p{font-size:14px;line-height:1.45;color:#695f89;margin:6px 0 15px}
+.player-choice #profile-form{box-sizing:border-box;box-shadow:none;padding:0;margin:0;background:transparent;display:grid;gap:8px;border-radius:0}
+.player-choice #profile-form label{font-size:13px;color:#554b80;font-weight:800}
+.player-choice #profile-nickname{width:100%;padding:13px;margin:0;border:2px solid #d7c9f5;border-radius:12px;font-size:17px;background:#fbf9ff}
+.player-choice .profile-buttons{display:flex;gap:10px;margin-top:5px}
+.player-choice .profile-buttons button{flex:1;width:auto;min-height:48px;font-size:14px;padding:10px;background:#ede7fc;color:#5542a7;box-shadow:0 3px #d3c7f0}
+.player-choice .profile-buttons .profile-primary{background:#654bc9;color:#fff;box-shadow:0 4px #493599}
+.player-choice .profile-note{font-size:12px!important;margin-top:12px!important;margin-bottom:0!important}
+.active-player{display:flex;align-items:center;gap:11px}
+.profile-avatar{width:49px;height:49px;border-radius:15px;background:#eee6ff;display:grid;place-items:center;font-size:25px;flex:none}
+.profile-info{flex:1;min-width:0;display:grid;gap:2px}
+.profile-info span{font-size:12px;color:#756997}
+.profile-info strong{font-size:20px;overflow-wrap:anywhere;line-height:1.15}
+.active-player button{min-height:42px;padding:8px 13px;font-size:13px;background:#ede7fc;color:#5944ad;box-shadow:0 3px #d6c9f3;flex-shrink:0}
+#profile-status{font-size:13px;color:#a04920;line-height:1.4;margin:10px 0 0}
+@media(max-width:480px){.player-choice{padding:16px}.profile-avatar{width:39px;height:39px;font-size:20px}.profile-info strong{font-size:18px}.active-player button{font-size:12px}}

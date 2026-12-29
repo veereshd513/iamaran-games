@@ -1,0 +1,79 @@
+/* Shared, scoped tutorial window: does not restyle the existing game boards. */
+#iamaran-tutorial{box-sizing:border-box;width:min(94vw,500px);max-width:500px;max-height:calc(100dvh - 24px);margin:auto;padding:20px;color:#30265e;background:#fff;border:1px solid #e7e0f6;border-radius:25px;text-align:left;overflow:auto;box-shadow:0 20px 70px #231a4840;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;font-weight:650}
+#iamaran-tutorial::backdrop{background:#231a489e;backdrop-filter:blur(5px)}
+#iamaran-tutorial.tutorial-fallback{position:fixed;z-index:9999;inset:0;box-shadow:0 0 0 100vmax #231a489e}
+#iamaran-tutorial [hidden]{display:none!important}
+#iamaran-tutorial .tutorial-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#iamaran-tutorial .tutorial-head h2{font-size:clamp(24px,6vw,32px);line-height:1.13;margin:3px 0 5px;letter-spacing:-.8px}
+#iamaran-tutorial .tutorial-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#705cb6;font-weight:850;margin:0}
+#iamaran-tutorial #tutorial-subtitle{color:#655b86;font-size:14px;margin:3px 0 13px;line-height:1.4}
+#iamaran-tutorial button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:46px;padding:10px 12px;cursor:pointer;background:#f0ebff;color:#5542a7;box-shadow:0 3px #dcd2f3;margin:0}
+#iamaran-tutorial button:disabled{opacity:.4;cursor:default;box-shadow:none}
+#iamaran-tutorial button:focus-visible{outline:3px solid #a68af2;outline-offset:3px}
+#iamaran-tutorial #tutorial-close{font-size:19px;min-width:44px;min-height:44px;padding:7px;background:#f5f2fa;color:#51456f;box-shadow:none}
+#iamaran-tutorial .tutorial-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#f2edf9;border-radius:15px;margin:0 0 17px}
+#iamaran-tutorial .tutorial-switch button{font-size:14px;background:transparent;box-shadow:none;line-height:1.3}
+#iamaran-tutorial .tutorial-switch button[aria-pressed=true]{background:#6851c8;color:white;box-shadow:0 3px #4e3da1}
+#iamaran-tutorial ol{list-style:none;counter-reset:tutorial-count;margin:0 0 18px;padding:0;display:grid;gap:10px}
+#iamaran-tutorial li{counter-increment:tutorial-count;display:flex;align-items:center;gap:12px;line-height:1.45;font-size:16px;padding:12px;background:#f7f4ff;border-radius:14px}
+#iamaran-tutorial li::before{content:counter(tutorial-count);display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#e4dafc;color:#5b44bb;font-size:16px;font-weight:900}
+#iamaran-tutorial .tutorial-listen{width:100%;background:#e4f4ff;color:#225b96;box-shadow:0 3px #c4dfee}
+#iamaran-tutorial .tutorial-stepbar{display:flex;justify-content:space-between;align-items:center;color:#695e8c;font-size:13px;font-weight:800;margin:0 0 9px}
+#tutorial-dots{display:flex;gap:6px}#tutorial-dots span{display:block;width:8px;height:8px;background:#d8d0eb;border-radius:99px}#tutorial-dots span.current{width:20px;background:#7356ce}
+#iamaran-tutorial .tutorial-visual{min-height:160px;display:grid;gap:12px;justify-items:center;align-content:center;padding:13px 8px;background:#f5f0ff;border:1px solid #e7ddfb;border-radius:17px;text-align:center}
+#iamaran-tutorial #tutorial-caption{font-size:17px;line-height:1.45;margin:11px 0 13px;text-align:center;min-height:48px;font-weight:750}
+#iamaran-tutorial .tutorial-nav{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:7px}
+#iamaran-tutorial .tutorial-nav button{font-size:13px;padding:8px 6px}
+#iamaran-tutorial .tutorial-audio-row{display:flex;gap:8px;margin-top:10px}
+#iamaran-tutorial .tutorial-audio-row button{font-size:13px;min-height:39px;flex:1}
+#iamaran-tutorial #tutorial-voice-status{font-size:12px;color:#756b89;line-height:1.4;margin:9px 0 0}
+#iamaran-tutorial #tutorial-voice-status:empty{display:none}
+#iamaran-tutorial .tutorial-bottom{margin-top:17px;padding-top:13px;border-top:1px solid #ebe5f5}
+#iamaran-tutorial button.tutorial-primary{width:100%;background:#22a77e;color:white;box-shadow:0 4px #137e5c;font-size:17px;min-height:50px}
+#iamaran-tutorial .td-grid{display:grid;grid-template-columns:repeat(var(--td-cols),minmax(0,1fr));gap:5px;width:min(100%,286px)}
+#iamaran-tutorial .td-cell{box-sizing:border-box;aspect-ratio:1;display:grid;place-items:center;min-width:0;background:white;border:2px solid #e0d6f3;border-radius:9px;font-size:clamp(19px,5.8vw,32px);font-weight:900;line-height:1}
+#iamaran-tutorial .td-cell small{font-size:10px;display:block;line-height:1.3;margin:0;color:#423766}
+#iamaran-tutorial .td-wall{background:#7864bc;border-color:#7864bc}
+#iamaran-tutorial .td-sudoku{gap:3px;background:#514493;padding:5px;border-radius:13px;max-width:230px}
+#iamaran-tutorial .td-sudoku .td-cell{border-radius:5px}
+#iamaran-tutorial .td-sudoku .td-cell:nth-child(4n+2){margin-right:2px}
+#iamaran-tutorial .td-sudoku .td-cell:nth-child(n+5):nth-child(-n+8){margin-bottom:2px}
+#iamaran-tutorial .td-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%}
+#iamaran-tutorial .td-option{display:grid;place-items:center;min-width:43px;min-height:43px;background:#fff;border:2px solid #e0d6f3;border-radius:11px;padding:7px 12px;font-size:18px;font-weight:850}
+#iamaran-tutorial .td-focus{background:#fff0cc;border-color:#e3a52d;box-shadow:0 0 0 3px #f5c96370;animation:td-pulse 1.2s infinite}
+#iamaran-tutorial .td-ok{background:#c4f1de;color:#146c50;border-color:#56bfa0}
+#iamaran-tutorial .td-label{font-size:13px;font-weight:800;color:#65558d}
+#iamaran-tutorial .td-note{font-size:13px;font-weight:850;color:#147357}
+#iamaran-tutorial .td-big{font-size:clamp(32px,10vw,54px);font-weight:900;line-height:1.2;text-align:center}
+#iamaran-tutorial .td-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+#iamaran-tutorial .td-mini{min-width:0;display:grid;justify-items:center;gap:7px}
+#iamaran-tutorial .td-mini .td-cell{font-size:clamp(15px,4.5vw,23px);border-width:1px}
+#iamaran-tutorial .td-clock{width:130px;height:130px;border-radius:50%;background:white;border:5px solid #7865d0;position:relative;font-size:15px;font-weight:900}
+#iamaran-tutorial .td-clock i{font-style:normal;position:absolute}
+#iamaran-tutorial .td-clock .n12{top:3px;left:50%;transform:translateX(-50%)}#iamaran-tutorial .td-clock .n3{right:5px;top:50%;transform:translateY(-50%)}#iamaran-tutorial .td-clock .n6{bottom:4px;left:50%;transform:translateX(-50%)}#iamaran-tutorial .td-clock .n9{left:5px;top:50%;transform:translateY(-50%)}
+#iamaran-tutorial .td-hour{position:absolute;top:calc(50% - 4px);left:50%;width:35px;height:8px;border-radius:10px;background:#5946b7}
+#iamaran-tutorial .td-minute{position:absolute;bottom:50%;left:calc(50% - 3px);width:6px;height:43px;border-radius:10px;background:#d68142}#iamaran-tutorial .td-clock b{position:absolute;top:calc(50% - 5px);left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#372c65}
+#iamaran-tutorial .td-tangram{position:relative;width:150px;height:150px;border:2px solid #8070b6;background:#f0e9fb;border-radius:4px;overflow:hidden}
+#iamaran-tutorial .tg-piece{position:absolute;inset:0;background:#d7c8ec}
+#iamaran-tutorial .tg-one{clip-path:polygon(0 0,100% 0,50% 50%);background:#c5b6e2}#iamaran-tutorial .tg-two{clip-path:polygon(0 0,50% 50%,0 100%);background:#d3caea}
+#iamaran-tutorial .tg-three{clip-path:polygon(100% 100%,50% 100%,100% 50%);background:#ecdef0}#iamaran-tutorial .tg-four{clip-path:polygon(100% 0,100% 50%,75% 25%);background:#c6d4ef}#iamaran-tutorial .tg-five{clip-path:polygon(75% 25%,100% 50%,75% 75%,50% 50%);background:#d7c6ec}
+#iamaran-tutorial .tg-six{clip-path:polygon(50% 50%,75% 75%,25% 75%);background:#bbcde6}#iamaran-tutorial .tg-seven{clip-path:polygon(0 100%,25% 75%,75% 75%,50% 100%);background:#e6c7d9}
+#iamaran-tutorial .tg-target{background:#f5d277;animation:td-pulse 1s infinite}#iamaran-tutorial .tg-filled{background:#8eabef}
+#iamaran-tutorial .td-meter{width:min(100%,220px);height:13px;background:#dad0ee;border-radius:99px;overflow:hidden}#iamaran-tutorial .td-meter i{display:block;height:100%;background:#36b789}
+#iamaran-tutorial .td-traffic{display:grid;gap:5px;background:#303047;padding:8px;border-radius:13px}#iamaran-tutorial .light{height:37px;width:65px;display:grid;place-items:center;font-size:11px;color:#ccc;background:#515164;border-radius:50%}#iamaran-tutorial .light.red.active{background:#e15365;color:white}#iamaran-tutorial .light.yellow.active{background:#e3ba3a;color:#403800}#iamaran-tutorial .light.green.active{background:#25be85;color:white}
+#iamaran-tutorial .td-dots{position:relative;width:152px;height:152px;background:#fff;border:1px solid #e2d8f3;border-radius:12px}
+#iamaran-tutorial .td-dot{position:absolute;width:30px;height:30px;display:grid;place-items:center;border:2px solid #bcaee4;background:#fff;z-index:1;border-radius:50%;font-size:14px}
+#iamaran-tutorial .dot-0{left:12px;top:12px}#iamaran-tutorial .dot-1{right:12px;top:12px}#iamaran-tutorial .dot-2{right:12px;bottom:12px}#iamaran-tutorial .dot-3{left:12px;bottom:12px}
+#iamaran-tutorial .dot-line{position:absolute;background:#7c60cf;border-radius:4px}#iamaran-tutorial .line-one{left:26px;right:26px;height:5px;top:25px}#iamaran-tutorial .line-two{right:25px;top:26px;bottom:26px;width:5px}#iamaran-tutorial .line-three{left:26px;right:26px;height:5px;bottom:25px}#iamaran-tutorial .line-four{left:25px;top:26px;bottom:26px;width:5px}
+#iamaran-tutorial .td-stack{width:210px;height:125px;position:relative;background:#efe6fa;border:1px solid #e3d9f6;border-radius:12px;overflow:hidden}
+#iamaran-tutorial .stack-base{position:absolute;bottom:0;height:9px;background:#c8b9e8;width:100%}
+#iamaran-tutorial .stack-block{height:19px;width:92px;left:59px;border-radius:3px;position:absolute;box-shadow:inset 0 4px #fff4}
+#iamaran-tutorial .stack-bottom{bottom:9px;background:#a792ee}#iamaran-tutorial .stack-mid{bottom:29px;background:#83cfd9}
+#iamaran-tutorial .stack-moving{bottom:78px;background:#f5c267;animation:td-slide 2s alternate infinite ease-in-out}
+#iamaran-tutorial .stack-aligned{bottom:77px;background:#f5c267;outline:3px solid #f7dc97}
+#iamaran-tutorial .stack-landed{bottom:49px;background:#f5c267}
+@keyframes td-slide{from{left:8px}to{left:110px}}@keyframes td-pulse{50%{box-shadow:0 0 0 5px #f5c96345}}
+@media(prefers-reduced-motion:reduce){#iamaran-tutorial *{animation:none!important}}
+@media(max-width:420px){#iamaran-tutorial{padding:14px;border-radius:20px}#iamaran-tutorial .tutorial-visual{padding:10px 5px;min-height:130px}#iamaran-tutorial .td-grid{max-width:220px}#iamaran-tutorial .td-sudoku{max-width:205px}#iamaran-tutorial .td-cell{font-size:22px}#iamaran-tutorial #tutorial-caption{font-size:15px;min-height:43px}#iamaran-tutorial li{font-size:15px;padding:10px}}
+#game footer #help,#game footer #sudoku-demo{min-width:0;flex:1.15;font-size:clamp(12px,3.4vw,14px);padding:6px}
+#game footer #fresh{flex:1.6;font-size:clamp(12px,3.4vw,14px);padding:6px}

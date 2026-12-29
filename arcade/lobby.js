@@ -1,14 +1,20 @@
 (()=>{
 'use strict';
 const games=window.IAMARAN_GAMES, ageGroups=window.IAMARAN_AGE_GROUPS, sudokuInfo=window.IAMARAN_SUDOKU;
-const menu=document.getElementById('menu'), original=document.getElementById('choose');
+const menu=document.getElementById('menu'), original=document.getElementById('choose'), profiles=window.IAMARAN_PROFILE;
 const categories=['All games','Logic & Brain','Focus & Concentration','Mathematics','English & Language','Creativity & Technology'];
 const root=document.createElement('section');root.id='arcade-menu';
 root.innerHTML=`<div class="arcade-intro"><div><h2>Play, learn &amp; challenge yourself.</h2><p>26 games for kids, teens and adults · Ages 4+</p></div><div class="arcade-mascot" aria-hidden="true">🌈</div></div>
-<div class="age-guide"><div class="age-guide-head"><div><h3>Find your challenge</h3><p>Choose an age group to get game and difficulty suggestions.</p></div><label for="arcade-age">Age group<select id="arcade-age"></select></label></div><p class="age-tip" id="age-tip"></p><label class="recommend-toggle"><input id="recommended-only" type="checkbox"> Show recommended games only</label></div>
+<section id="player-choice" class="player-choice">
+<div id="active-player" class="active-player" hidden><div class="profile-avatar" aria-hidden="true">👋</div><div class="profile-info"><span>Playing as</span><strong id="active-player-name"></strong></div><button type="button" id="change-player">Change player</button></div>
+<div id="profile-entry"><h3>Who’s playing?</h3><p>Enter a nickname once to play all 26 games, or play as Guest.</p>
+<form id="profile-form"><label for="profile-nickname">Nickname</label><input id="profile-nickname" name="nickname" maxlength="20" autocomplete="off" spellcheck="false" list="previous-players" placeholder="Your nickname"><datalist id="previous-players"></datalist>
+<div class="profile-buttons"><button class="profile-primary" type="submit">Start playing →</button><button type="button" id="profile-guest">Play as Guest</button></div></form><p class="profile-note">Use a nickname, not a real name. Progress stays in this browser.</p></div><p id="profile-status" role="status" hidden></p>
+</section>
+<div id="arcade-content" hidden><div class="age-guide"><div class="age-guide-head"><div><h3>Find your challenge</h3><p>Choose an age group to get game and difficulty suggestions.</p></div><label for="arcade-age">Age group<select id="arcade-age"></select></label></div><p class="age-tip" id="age-tip"></p><label class="recommend-toggle"><input id="recommended-only" type="checkbox"> Show recommended games only</label></div>
 <a class="arcade-daily" id="arcade-daily"><span>🎯 <strong>Daily game</strong></span><span id="arcade-daily-name"></span><span aria-hidden="true">›</span></a>
 <div class="arcade-toolbar"><label for="arcade-filter">Find a game</label><input id="arcade-filter" type="search" placeholder="Search 26 games" autocomplete="off"><button type="button" id="arcade-progress">⭐ Progress</button><button type="button" id="arcade-share">↗ Share</button></div>
-<p id="share-status" role="status" hidden></p><div class="arcade-tabs" role="group" aria-label="Game categories"></div><div id="arcade-list"></div><p id="arcade-empty" hidden>No matching games. Try another search or show all ages.</p>
+<p id="share-status" role="status" hidden></p><div class="arcade-tabs" role="group" aria-label="Game categories"></div><div id="arcade-list"></div><p id="arcade-empty" hidden>No matching games. Try another search or show all ages.</p></div>
 <div class="arcade-foot">No ads · No account required · No public leaderboard<br><a href="privacy.html">Privacy &amp; local data</a> · Ages are a guide, not an age restriction.</div>`;
 menu.append(root);
 const ageSelect=root.querySelector('#arcade-age'),ageTip=root.querySelector('#age-tip'),recommended=root.querySelector('#recommended-only');
@@ -54,12 +60,33 @@ root.querySelector('#arcade-share').onclick=async()=>{
  try{if(navigator.share){await navigator.share({title:'iAmaran Games',text:'26 family-friendly games for all ages 4+.',url});status.textContent='Share options opened.';return}}catch(err){if(err?.name==='AbortError'){status.hidden=true;return}}
  try{await navigator.clipboard.writeText(url);status.textContent='Game link copied. Share it with anyone.'}catch{status.textContent='Copy this link: '+url}
 };
-// Public visitors can use the legacy Sudoku nickname flow without providing a real name.
+// Central nickname selection; the legacy Sudoku form is submitted silently
+// using the chosen nickname so its original per-player save behavior stays intact.
 const entry=document.getElementById('entry'),nickname=document.getElementById('nickname');
-nickname.placeholder='Nickname (not your real name)';
-const privacyNote=entry.querySelector('small');privacyNote.textContent='Use a nickname, or play as Guest. Your puzzle is saved on this browser only. People using the same nickname on this device share that puzzle.';
-const guest=document.createElement('button');guest.type='button';guest.className='sudoku-guest';guest.textContent='Play as Guest';guest.onclick=()=>{nickname.value='Guest';if(entry.requestSubmit)entry.requestSubmit();else entry.querySelector('button[type="submit"],button:not([type])').click()};entry.append(guest);
-// This navigation is on the nickname screen only; it does not modify the Sudoku puzzle logic.
-document.getElementById('cancel').onclick=()=>{document.getElementById('player').hidden=true;menu.hidden=false;nickname.value='';document.getElementById('error').textContent='';original.focus()};
-render()
+const content=root.querySelector('#arcade-content'),editor=root.querySelector('#profile-entry'),active=root.querySelector('#active-player'),profileInput=root.querySelector('#profile-nickname'),profileStatus=root.querySelector('#profile-status');
+let editing=location.hash==='#change-player'||!profiles.read().selected;
+function showProfile(focus=false){
+ const profile=profiles.read(),choosing=editing||!profile.selected;
+ editor.hidden=!choosing;active.hidden=choosing;content.hidden=choosing;
+ root.querySelector('#active-player-name').textContent=profile.name;
+ if(choosing){profileInput.value=profile.name==='Guest'?'':profile.name;const datalist=root.querySelector('#previous-players');datalist.replaceChildren(...profiles.previousNames().map(name=>{const opt=document.createElement('option');opt.value=name;return opt}));if(focus)profileInput.focus()}
+}
+function chooseProfile(value){
+ const result=profiles.select(value);editing=false;profileStatus.hidden=result.saved;profileStatus.textContent=result.saved?'':'This browser could not save your nickname across pages. Other games may open as Guest.';
+ if(location.hash==='#change-player')history.replaceState(null,'',location.pathname+location.search);
+ showProfile();render();
+}
+root.querySelector('#profile-form').onsubmit=e=>{e.preventDefault();chooseProfile(profileInput.value)};
+root.querySelector('#profile-guest').onclick=()=>chooseProfile('Guest');
+root.querySelector('#change-player').onclick=()=>{editing=true;showProfile(true)};
+original.onclick=()=>{
+ const profile=profiles.read();if(!profile.selected){editing=true;showProfile(true);return}
+ nickname.value=profile.name;
+ if(entry.requestSubmit)entry.requestSubmit();else entry.querySelector('button:not([type]),button[type="submit"]').click()
+};
+document.getElementById('cancel').onclick=()=>{document.getElementById('player').hidden=true;menu.hidden=false;nickname.value='';document.getElementById('error').textContent='';editing=true;showProfile(true)};
+const sudokuHome=document.getElementById('home'),originalHome=sudokuHome.onclick;sudokuHome.onclick=e=>{originalHome.call(sudokuHome,e);showProfile()};
+window.addEventListener('pageshow',()=>{if(!menu.hidden&&!document.getElementById('lobby').hidden)showProfile()});
+window.addEventListener('storage',e=>{if(e.key===profiles.storageKey&&!menu.hidden&&!document.getElementById('lobby').hidden)showProfile()});
+showProfile();render()
 })();
