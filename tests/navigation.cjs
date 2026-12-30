@@ -14,7 +14,7 @@ assert(home.includes('id=home class="all-games-button">All Games</button>'));
 assert(play.includes('class="back all-games-button" href="../index.html">All Games</a>'));
 assert(nav.includes('#home.all-games-button,.top .all-games-button'));
 assert(home.includes('href=arcade/navigation.css')&&play.includes('href="navigation.css"'));
-assert(sw.includes("'arcade/navigation.css'")&&sw.includes("iamaran-games-v2.6"));
+assert(sw.includes("'arcade/navigation.css'")&&sw.includes("iamaran-games-v2.7"));
 assert(home.includes('id="sudoku-question"')&&play.includes('id="read-question"'));
 assert(lobby.includes('originalHome.call(sudokuHome,e)'));
 console.log('Navigation checks passed: all 38 cards and Daily Game have Play labels; both game screens have a shared All Games style and retain question speakers.');

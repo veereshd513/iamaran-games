@@ -1,0 +1,14 @@
+/* Shared product credit: visible, quiet and readable on every screen. */
+.product-credit{
+ display:block;
+ margin:8px 0 0;
+ color:#655983;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:0;
+ line-height:1.4;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+#game .product-credit{margin-top:6px}
+#iamaran-tutorial .product-credit{margin-top:10px}

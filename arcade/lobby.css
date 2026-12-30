@@ -65,3 +65,9 @@
 .active-player button{min-height:42px;padding:8px 13px;font-size:13px;background:#ede7fc;color:#5944ad;box-shadow:0 3px #d6c9f3;flex-shrink:0}
 #profile-status{font-size:13px;color:#a04920;line-height:1.4;margin:10px 0 0}
 @media(max-width:480px){.player-choice{padding:16px}.profile-avatar{width:39px;height:39px;font-size:20px}.profile-info strong{font-size:18px}.active-player button{font-size:12px}}
+
+.age-availability{margin:8px 0 10px;color:#49359c;font-size:15px;font-weight:850;line-height:1.35}
+.arcade-results{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 6px;padding:0 2px}
+#arcade-result-count{margin:0;font-size:15px;line-height:1.4;color:#55418e;font-weight:850}
+#arcade-clear-filters{padding:8px 13px;min-height:40px;background:#fff;color:#5542a7;font-size:12px;box-shadow:0 3px #d6c9ef}
+@media(max-width:480px){.arcade-results{gap:8px}.arcade-results+#arcade-list>.arcade-group:first-child{margin-top:15px}}
